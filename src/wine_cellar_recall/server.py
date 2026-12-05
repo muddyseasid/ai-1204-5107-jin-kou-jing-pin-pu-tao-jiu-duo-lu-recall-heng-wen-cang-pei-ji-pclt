@@ -32,7 +32,8 @@ API_ROUTES: tuple[dict[str, str], ...] = (
     {"method": "POST", "path": "/api/recall/fuse", "module": "M3", "summary": "Run scale-invariant RRF+quantile fusion with cache"},
     {"method": "POST", "path": "/api/guard/evaluate", "module": "M4", "summary": "Evaluate fused pool against thermal embargo guard"},
     {"method": "POST", "path": "/api/debias/rerank", "module": "M5", "summary": "Inspect IPS/SNIPS position debiasing on cleared pool"},
-    {"method": "POST", "path": "/api/pipeline/recommend", "module": "M1-M7", "summary": "Run full end-to-end recall, guard, debias, and audit"},
+    {"method": "POST", "path": "/api/pipeline/recommend", "module": "M1-M7+M8", "summary": "Run full end-to-end recall, guard, debias, gap-fill replenishment, and audit"},
+    {"method": "POST", "path": "/api/pipeline/gap-fill", "module": "M8", "summary": "Force demand-driven expanded recall to fill embargo-induced final-row shortfall"},
     {"method": "GET", "path": "/api/audit/summary", "module": "M7", "summary": "Retrieve conservation audit ledger summary"},
 )
 
@@ -98,6 +99,7 @@ class CellarRequestHandler(BaseHTTPRequestHandler):
                     "freeze_version": token.version,
                     "policy_hash": token.policy_hash,
                     "catalog_lots": rt.lex_service.corpus_size,
+                    "external_supply_lots": len(rt.external_catalog_items),
                 },
             )
             return
@@ -165,6 +167,9 @@ class CellarRequestHandler(BaseHTTPRequestHandler):
                 return
             if path == "/api/pipeline/recommend":
                 self._handle_pipeline(rt, body)
+                return
+            if path == "/api/pipeline/gap-fill":
+                self._handle_pipeline(rt, body, force_gap_fill=True)
                 return
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "route_not_found", "path": path})
         except StaleVersionConflictError as exc:
@@ -270,10 +275,33 @@ class CellarRequestHandler(BaseHTTPRequestHandler):
         debias_rep = rt.debias_service.rerank(guard_rep, rt.exposure_map, top_k=top_k)
         self._send_json(HTTPStatus.OK, debias_rep.to_dict())
 
-    def _handle_pipeline(self, rt: CellarRecallRuntime, body: dict[str, Any]) -> None:
+    def _handle_pipeline(self, rt: CellarRecallRuntime, body: dict[str, Any], *, force_gap_fill: bool = False) -> None:
         query_id = str(body.get("query_id", "API-PIPELINE"))
         query_text = str(body.get("query_text", ""))
         telemetry = self._resolve_telemetry(rt, body)
+
+        gap_enabled: bool | None = None
+        gap_config: dict[str, Any] | None = None
+        gap_arg = body.get("gap_fill", body.get("gap_fill_config"))
+        if isinstance(gap_arg, dict):
+            gap_config = dict(gap_arg)
+            gap_enabled = gap_arg.get("enabled")
+        elif isinstance(gap_arg, bool):
+            gap_enabled = gap_arg
+        if body.get("gap_fill_enabled") is not None:
+            gap_enabled = bool(body["gap_fill_enabled"])
+        if isinstance(body.get("gap_fill_config"), dict):
+            gap_config = {**(gap_config or {}), **body["gap_fill_config"]}
+        if force_gap_fill:
+            gap_enabled = True
+
+        external_items: list[dict[str, Any]] | None = None
+        for key in ("external_catalog", "external_supply", "supply_wines", "external_catalog_items", "supply_catalog"):
+            value = body.get(key)
+            if isinstance(value, list):
+                external_items = [item for item in value if isinstance(item, dict)]
+                break
+
         result = rt.run_pipeline(
             query_id=query_id,
             query_text=query_text,
@@ -283,6 +311,9 @@ class CellarRequestHandler(BaseHTTPRequestHandler):
             region_filter=body.get("region_filter"),
             recall_top_k=max(1, int(body.get("recall_top_k", 12))),
             final_top_k=max(1, int(body.get("top_k", 6))),
+            gap_fill_enabled=gap_enabled,
+            external_catalog_items=external_items,
+            gap_fill_config=gap_config,
         )
         self._send_json(HTTPStatus.OK, result)
 

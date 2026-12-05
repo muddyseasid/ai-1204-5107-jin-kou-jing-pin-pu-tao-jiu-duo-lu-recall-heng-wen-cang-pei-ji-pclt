@@ -63,6 +63,15 @@
     "blend_alpha": 0.35,
     "use_snips": true
   },
+  "gap_fill": {
+    "enabled": true,
+    "max_expansion_rounds": 4,
+    "depth_step": 8,
+    "over_fetch_factor": 2.0,
+    "max_expanded_depth": 48,
+    "deadline_seconds": null,
+    "require_compliant_supply": true
+  },
   "initial_freeze_rules": [
     {
       "rule_id": "R-HEAT-SOUTH-30",

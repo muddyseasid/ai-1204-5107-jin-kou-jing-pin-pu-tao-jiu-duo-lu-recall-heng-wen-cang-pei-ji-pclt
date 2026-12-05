@@ -36,6 +36,7 @@ class SommelierEvalLogService:
         expected_token: FreezeStateToken | None = None,
         run_id: str | None = None,
         export_json_path: Path | str | None = None,
+        recall_reconciliation: Any = None,
     ) -> SommelierAuditRecord:
         """Verify conservation, optionally check freeze token consistency, persist, and export."""
         if expected_token is not None:
@@ -52,6 +53,7 @@ class SommelierEvalLogService:
             guard_report=guard_report,
             debias_report=debias_report,
             run_id=run_id,
+            recall_reconciliation=recall_reconciliation,
         )
         self._repo.save_record(record)
         if export_json_path is not None:

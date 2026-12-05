@@ -13,6 +13,7 @@
 - **M5 `ips_vintage_debias`**：基于截断逆倾向权重（IPS / SNIPS）对放行酒款执行历史展示位置纠偏，严格隔离禁发批次并追踪 Top-K 溢出批次。
 - **M6 `stock_freeze_sync`**：基于 SQLite WAL 与 `BEGIN IMMEDIATE` 乐观锁 CAS 推进温区禁发清单版本，生成顺序无关的规范 SHA-256 策略哈希。
 - **M7 `sommelier_eval_log`**：核验召回、推荐、溢出与拦截批次的严格集合及数量守恒，持久化审计台账并支持原子 JSON 报告落盘。
+- **M8 `gap_fill_recall`（补位扩大召回）**：当主力酒窖整仓禁发导致终排不足目标数、且存在仓外合规货源时，入口按缺口做**有界、按需**的扩大召回（几何步进 + 超额缓冲 + 轮次/深度/截止预算），把仓外合规酒批与原召回池合并后统一过 M4 禁发裁决与 M5 纠偏；满额查询保持原召回深度、不构建扩展索引、不多算向量分。已禁发批次（含原池与补位池）由 M4 单一关口重新裁决，绝不借补位漏出；每批以 `recommended / overflow / embargoed` 三桶写入 M7 台账 `recall_reconciliation` 逐批对账。
 
 ## 快速开始（纯 Python 3.11 标准库）
 
@@ -33,6 +34,12 @@ PYTHONPATH=src python3 -m wine_cellar_recall.cli recall \
   --query "波尔多左岸 2016 黑醋栗 单宁" \
   --destination SH-BJ-NORTH \
   --top-k 5
+
+# 4b. 主力酒窖整仓禁发 -> 仓外合规货源补位的标准场景（含仓外温区追加禁发的防漏验证）
+PYTHONPATH=src python3 -m wine_cellar_recall.cli gap-fill \
+  --destination SH-BJ-NORTH \
+  --top-k 6 \
+  --export-json /tmp/gap_fill_audit.json
 
 # 5. 提交一条新的温区禁发规则（乐观锁版本检查）
 PYTHONPATH=src python3 -m wine_cellar_recall.cli freeze-route \
@@ -58,6 +65,8 @@ docker compose up --build
 curl http://127.0.0.1:18307/healthz
 curl http://127.0.0.1:18307/routes
 ```
+
+`POST /api/pipeline/recommend` 默认开启补位联动：终排不足 `top_k` 且运行时挂载了仓外合规货源（随仓样例 `sample_data/cellar_external_supply_normal.json`，可用 `CELLAR_EXTERNAL_CATALOG_PATH` 或构造参数 `external_catalog_items` 覆盖）时自动扩大召回；请求体也支持 `gap_fill: false` 关闭、`gap_fill: {max_expansion_rounds, max_expanded_depth, ...}` 调参，以及内联 `external_catalog: [ ... ]` 货源。`POST /api/pipeline/gap-fill` 为强制补位入口，响应额外包含 `gap_fill`（轮次、深度、新增批次、三桶归因、`banned_leak_lot_ids`）与顶层 `recall_reconciliation` 逐批对账表。
 
 ## 文档索引
 

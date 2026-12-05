@@ -1,0 +1,242 @@
+{
+  "catalog_id": "external_compliant_supply_2026",
+  "catalog_kind": "outside_cellar_compliant_supply",
+  "description": "主力酒窖整仓禁发时可补位的仓外合规货源：保税仓/自贸区合规清关酒批，均通过温敏与合规准入；其中 LOT-EXT-BDX-2016-10 所在厦门保税温区可被运营方临时追加禁发规则，用于验证补位批次同样受 M4 拦截且不得漏出。",
+  "supply_policy": {
+    "compliance_gate": true,
+    "all_lots_customs_cleared": true,
+    "cold_chain_capable": true
+  },
+  "wines": [
+    {
+      "lot_id": "LOT-EXT-BDX-2016-01",
+      "wine_name": "Chateau Leoville-Las Cases Grand Vin 2016",
+      "estate": "Chateau Leoville-Las Cases",
+      "appellation": "Saint-Julien AOC 波尔多左岸 雄狮庄园",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2016,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"],
+      "tasting_notes": "黑醋栗、雪松、雪茄盒与铅笔芯，丝滑单宁，结构宏大，2016 波尔多左岸满分年份，陈年潜力极佳",
+      "cellar_zone": "OUTER_PUDONG_BONDED_F",
+      "warehouse_id": "OUTER_BONDED_PUDONG",
+      "supply_source": "上海浦东外高桥保税恒温仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.93,
+      "aroma_vector": {
+        "acidity": 0.74, "tannin": 0.92, "oak": 0.85, "minerality": 0.76,
+        "red_fruit": 0.44, "dark_fruit": 0.96, "citrus": 0.11, "floral": 0.4,
+        "spice": 0.77, "salinity": 0.28, "aging_potential": 0.97, "body": 0.93
+      },
+      "exposure_history": {"avg_display_rank": 2.4, "impressions": 260, "clicks": 41, "orders": 9}
+    },
+    {
+      "lot_id": "LOT-EXT-BDX-2016-02",
+      "wine_name": "Chateau Ducru-Beaucaillou 2016",
+      "estate": "Chateau Ducru-Beaucaillou",
+      "appellation": "Saint-Julien AOC 波尔多左岸 宝嘉隆",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2016,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"],
+      "tasting_notes": "黑醋栗、黑樱桃、橡木与薄荷气息，单宁细腻紧致，波尔多左岸 2016 经典名庄",
+      "cellar_zone": "OUTER_PUDONG_BONDED_F",
+      "warehouse_id": "OUTER_BONDED_PUDONG",
+      "supply_source": "上海浦东外高桥保税恒温仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.9,
+      "aroma_vector": {
+        "acidity": 0.7, "tannin": 0.88, "oak": 0.82, "minerality": 0.72,
+        "red_fruit": 0.5, "dark_fruit": 0.93, "citrus": 0.15, "floral": 0.45,
+        "spice": 0.72, "salinity": 0.32, "aging_potential": 0.94, "body": 0.9
+      },
+      "exposure_history": {"avg_display_rank": 3.1, "impressions": 180, "clicks": 27, "orders": 5}
+    },
+    {
+      "lot_id": "LOT-EXT-BDX-2016-03",
+      "wine_name": "Chateau Cos d'Estournel 2016",
+      "estate": "Chateau Cos d'Estournel",
+      "appellation": "Saint-Estephe AOC 波尔多左岸 爱士图尔",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2016,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"],
+      "tasting_notes": "黑醋栗、香料、鸢尾与东方熏香，单宁强劲，2016 年份波尔多左岸超二级庄",
+      "cellar_zone": "OUTER_NINGBO_BONDED_H",
+      "warehouse_id": "OUTER_BONDED_NINGBO",
+      "supply_source": "宁波北仑保税冷链仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.89,
+      "aroma_vector": {
+        "acidity": 0.76, "tannin": 0.9, "oak": 0.86, "minerality": 0.7,
+        "red_fruit": 0.42, "dark_fruit": 0.94, "citrus": 0.1, "floral": 0.5,
+        "spice": 0.88, "salinity": 0.26, "aging_potential": 0.95, "body": 0.91
+      },
+      "exposure_history": {"avg_display_rank": 4.0, "impressions": 150, "clicks": 22, "orders": 4}
+    },
+    {
+      "lot_id": "LOT-EXT-BDX-2016-04",
+      "wine_name": "Chateau Montrose 2016",
+      "estate": "Chateau Montrose",
+      "appellation": "Saint-Estephe AOC 波尔多左岸 梦玫瑰",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2016,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"],
+      "tasting_notes": "黑醋栗、石墨、黑橄榄与雪松，单宁磅礴如熔岩，2016 波尔多左岸传奇年份",
+      "cellar_zone": "OUTER_HK_FREEPORT_G",
+      "warehouse_id": "OUTER_FREEPORT_HK",
+      "supply_source": "香港自贸区恒温私酒仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.95,
+      "aroma_vector": {
+        "acidity": 0.73, "tannin": 0.95, "oak": 0.83, "minerality": 0.8,
+        "red_fruit": 0.4, "dark_fruit": 0.97, "citrus": 0.08, "floral": 0.36,
+        "spice": 0.74, "salinity": 0.34, "aging_potential": 0.98, "body": 0.95
+      },
+      "exposure_history": {"avg_display_rank": 1.6, "impressions": 320, "clicks": 55, "orders": 12}
+    },
+    {
+      "lot_id": "LOT-EXT-BDX-2015-05",
+      "wine_name": "Chateau Pichon Baron 2015",
+      "estate": "Chateau Pichon Baron",
+      "appellation": "Pauillac AOC 波尔多左岸 碧尚男爵",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2015,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"],
+      "tasting_notes": "黑醋栗、甘草、橡木与碎石墨，单宁厚重，2015 波尔多左岸成熟年份",
+      "cellar_zone": "OUTER_SUZHOU_BONDED_I",
+      "warehouse_id": "OUTER_BONDED_SUZHOU",
+      "supply_source": "苏州工业园区保税恒温仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.88,
+      "aroma_vector": {
+        "acidity": 0.68, "tannin": 0.9, "oak": 0.84, "minerality": 0.73,
+        "red_fruit": 0.48, "dark_fruit": 0.92, "citrus": 0.14, "floral": 0.42,
+        "spice": 0.76, "salinity": 0.3, "aging_potential": 0.93, "body": 0.92
+      },
+      "exposure_history": {"avg_display_rank": 5.2, "impressions": 120, "clicks": 18, "orders": 3}
+    },
+    {
+      "lot_id": "LOT-EXT-BDX-2018-06",
+      "wine_name": "Chateau Lafite Rothschild 2018",
+      "estate": "Chateau Lafite Rothschild",
+      "appellation": "Pauillac AOC 波尔多左岸 拉菲古堡",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2018,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"],
+      "tasting_notes": "黑醋栗、紫罗兰、雪松与铅笔屑，优雅均衡，单宁如丝，波尔多左岸一级庄",
+      "cellar_zone": "OUTER_NINGBO_BONDED_H",
+      "warehouse_id": "OUTER_BONDED_NINGBO",
+      "supply_source": "宁波北仑保税冷链仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.96,
+      "aroma_vector": {
+        "acidity": 0.71, "tannin": 0.86, "oak": 0.8, "minerality": 0.78,
+        "red_fruit": 0.52, "dark_fruit": 0.9, "citrus": 0.16, "floral": 0.62,
+        "spice": 0.68, "salinity": 0.28, "aging_potential": 0.95, "body": 0.88
+      },
+      "exposure_history": {"avg_display_rank": 2.0, "impressions": 300, "clicks": 49, "orders": 11}
+    },
+    {
+      "lot_id": "LOT-EXT-BUR-2019-07",
+      "wine_name": "Domaine de la Romanee-Conti Romanee-Conti Grand Cru 2019",
+      "estate": "Domaine de la Romanee-Conti",
+      "appellation": "Romanee-Conti Grand Cru 勃艮第 特级园 黑皮诺",
+      "region_group": "Burgundy Cote de Nuits",
+      "vintage": 2019,
+      "varietals": ["Pinot Noir"],
+      "tasting_notes": "红果、玫瑰花瓣、矿物与森林地表，极高酸与丝绸单宁，勃艮第特级园巅峰黑皮诺",
+      "cellar_zone": "OUTER_HK_FREEPORT_G",
+      "warehouse_id": "OUTER_FREEPORT_HK",
+      "supply_source": "香港自贸区恒温私酒仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "grand_cru_burgundy",
+      "provenance_score": 0.99,
+      "aroma_vector": {
+        "acidity": 0.92, "tannin": 0.62, "oak": 0.55, "minerality": 0.95,
+        "red_fruit": 0.98, "dark_fruit": 0.35, "citrus": 0.22, "floral": 0.98,
+        "spice": 0.62, "salinity": 0.5, "aging_potential": 0.94, "body": 0.62
+      },
+      "exposure_history": {"avg_display_rank": 1.1, "impressions": 520, "clicks": 96, "orders": 21}
+    },
+    {
+      "lot_id": "LOT-EXT-BUR-2018-08",
+      "wine_name": "Coche-Dury Corton-Charlemagne Grand Cru 2018",
+      "estate": "Domaine Coche-Dury",
+      "appellation": "Corton-Charlemagne Grand Cru 勃艮第 特级园 霞多丽",
+      "region_group": "Burgundy Cote de Beaune",
+      "vintage": 2018,
+      "varietals": ["Chardonnay"],
+      "tasting_notes": "柑橘、矿物、燧石与白花香，高酸紧致，勃艮第传奇白葡萄酒",
+      "cellar_zone": "OUTER_PUDONG_BONDED_F",
+      "warehouse_id": "OUTER_BONDED_PUDONG",
+      "supply_source": "上海浦东外高桥保税恒温仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "grand_cru_burgundy",
+      "provenance_score": 0.97,
+      "aroma_vector": {
+        "acidity": 0.95, "tannin": 0.12, "oak": 0.6, "minerality": 0.98,
+        "red_fruit": 0.1, "dark_fruit": 0.05, "citrus": 0.97, "floral": 0.8,
+        "spice": 0.3, "salinity": 0.9, "aging_potential": 0.92, "body": 0.55
+      },
+      "exposure_history": {"avg_display_rank": 2.2, "impressions": 240, "clicks": 44, "orders": 10}
+    },
+    {
+      "lot_id": "LOT-EXT-CHP-2012-09",
+      "wine_name": "Krug Clos d'Ambonnay Blanc de Noirs 2012",
+      "estate": "Krug",
+      "appellation": "Champagne AOC 年份香槟 黑中白",
+      "region_group": "Champagne",
+      "vintage": 2012,
+      "varietals": ["Pinot Noir"],
+      "tasting_notes": "柑橘、烤面包、咸鲜矿物与细密气泡，高酸陈年潜力，年份香槟封存佳作",
+      "cellar_zone": "OUTER_SUZHOU_BONDED_I",
+      "warehouse_id": "OUTER_BONDED_SUZHOU",
+      "supply_source": "苏州工业园区保税恒温仓",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "vintage_champagne",
+      "provenance_score": 0.94,
+      "aroma_vector": {
+        "acidity": 0.96, "tannin": 0.1, "oak": 0.35, "minerality": 0.94,
+        "red_fruit": 0.12, "dark_fruit": 0.06, "citrus": 0.95, "floral": 0.72,
+        "spice": 0.3, "salinity": 0.93, "aging_potential": 0.95, "body": 0.52
+      },
+      "exposure_history": {"avg_display_rank": 2.8, "impressions": 210, "clicks": 38, "orders": 8}
+    },
+    {
+      "lot_id": "LOT-EXT-BDX-2016-10",
+      "wine_name": "Chateau Lafleur 2016",
+      "estate": "Chateau Lafleur",
+      "appellation": "Pomerol AOC 波尔多右岸 花堡",
+      "region_group": "Bordeaux Right Bank",
+      "vintage": 2016,
+      "varietals": ["Merlot", "Cabernet Franc"],
+      "tasting_notes": "黑醋栗、李子、松露与紫罗兰，单宁丝绒般细密，波尔多右岸顶级名庄 2016",
+      "cellar_zone": "OUTER_XIAMEN_BONDED_J",
+      "warehouse_id": "OUTER_BONDED_XIAMEN",
+      "supply_source": "厦门象屿保税恒温仓（可被运营临时禁发）",
+      "supply_origin": "external_supply",
+      "compliance_status": "COMPLIANT",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.98,
+      "aroma_vector": {
+        "acidity": 0.75, "tannin": 0.91, "oak": 0.82, "minerality": 0.79,
+        "red_fruit": 0.55, "dark_fruit": 0.95, "citrus": 0.1, "floral": 0.55,
+        "spice": 0.75, "salinity": 0.3, "aging_potential": 0.97, "body": 0.92
+      },
+      "exposure_history": {"avg_display_rank": 1.8, "impressions": 280, "clicks": 50, "orders": 13}
+    }
+  ]
+}

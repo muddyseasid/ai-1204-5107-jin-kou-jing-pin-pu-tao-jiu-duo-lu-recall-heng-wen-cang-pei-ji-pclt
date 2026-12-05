@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping, Sequence
 
 from wine_cellar_recall.cellar_score_fuser.contracts import FusionResult
 from wine_cellar_recall.core.cellar_wal_db import (
@@ -68,10 +68,12 @@ def build_audit_record(
     guard_report: ThermalGuardReport,
     debias_report: IpsDebiasReport,
     run_id: str | None = None,
+    recall_reconciliation: Sequence[Mapping[str, Any]] | None = None,
 ) -> SommelierAuditRecord:
     """Assemble an immutable audit snapshot binding recommendations and embargo slips."""
     conservation = verify_lot_conservation(fusion_result, guard_report, debias_report)
     resolved_run_id = run_id or f"RUN-{uuid.uuid4().hex[:12].upper()}"
+    reconciliation = tuple(dict(row) for row in (recall_reconciliation or ()))
     return SommelierAuditRecord(
         run_id=resolved_run_id,
         query_id=fusion_result.query_id,
@@ -86,6 +88,7 @@ def build_audit_record(
         recommendations=tuple(o.to_dict() for o in debias_report.ranked_offers),
         embargo_slips=tuple(s.to_dict() for s in guard_report.intercepted_slips),
         created_at=utc_now_iso(),
+        recall_reconciliation=reconciliation,
     )
 
 

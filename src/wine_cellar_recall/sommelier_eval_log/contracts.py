@@ -51,6 +51,7 @@ class SommelierAuditRecord:
     recommendations: tuple[dict[str, Any], ...]
     embargo_slips: tuple[dict[str, Any], ...]
     created_at: str
+    recall_reconciliation: tuple[dict[str, Any], ...] = field(default_factory=tuple)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -66,6 +67,7 @@ class SommelierAuditRecord:
             "conservation": self.conservation.to_dict(),
             "recommendations": list(self.recommendations),
             "embargo_slips": list(self.embargo_slips),
+            "recall_reconciliation": list(self.recall_reconciliation),
             "created_at": self.created_at,
         }
 
